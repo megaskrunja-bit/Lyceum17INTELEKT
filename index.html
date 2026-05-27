@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ліцей №17 «Інтелект» — Полтава</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d2b4e;
+    --gold: #c8922a;
+    --gold-light: #f0c96b;
+    --cream: #faf8f3;
+    --text: #1a1a2e;
+    --muted: #5a5a6e;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13, 43, 78, 0.97);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--gold-light);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none; font-size: 0.85rem;
+    font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(160deg, rgba(13,43,78,0.88) 0%, rgba(13,43,78,0.70) 50%, rgba(200,146,42,0.25) 100%),
+      url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1600&q=80') center/cover no-repeat;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 64px 5% 0;
+    position: relative;
+  }
+  #hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--cream));
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1.5px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 0.75rem; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 6px 18px;
+    border-radius: 2px; margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900; color: #fff;
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-title span { color: var(--gold-light); }
+  .hero-sub {
+    font-size: 1.1rem; color: rgba(255,255,255,0.75);
+    max-width: 540px; margin: 1rem auto 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-cta {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 14px 36px;
+    font-weight: 600; font-size: 0.9rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    animation: fadeUp 0.8s 0.6s ease both;
+    position: relative; z-index: 1;
+  }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700;
+    color: var(--gold-light);
+  }
+  .hero-stat-label {
+    font-size: 0.75rem; color: rgba(255,255,255,0.6);
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 96px 5%; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700; color: var(--navy);
+    line-height: 1.2; margin-bottom: 1.5rem;
+  }
+  .section-title span { color: var(--gold); }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--white);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .about-text p {
+    color: var(--muted); margin-bottom: 1rem; font-size: 1rem;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-wrap img {
+    width: 100%; border-radius: 4px;
+    display: block;
+  }
+  .about-img-accent {
+    position: absolute; bottom: -20px; right: -20px;
+    width: 60%; height: 60%;
+    border: 3px solid var(--gold);
+    border-radius: 4px;
+    z-index: -1;
+  }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 2rem;
+  }
+  .feature-item {
+    border-left: 3px solid var(--gold);
+    padding: 0.75rem 1rem;
+  }
+  .feature-item strong { display: block; color: var(--navy); font-size: 0.9rem; }
+  .feature-item span { font-size: 0.8rem; color: var(--muted); }
+
+  /* ── DIRECTOR ── */
+  #director {
+    background: var(--navy);
+    position: relative; overflow: hidden;
+  }
+  #director::before {
+    content: '«';
+    position: absolute; top: -40px; left: 3%;
+    font-family: 'Playfair Display', serif;
+    font-size: 20rem; color: rgba(200,146,42,0.07);
+    line-height: 1; pointer-events: none;
+  }
+  .director-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 340px 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .director-photo-wrap {
+    position: relative;
+  }
+  .director-photo-wrap img {
+    width: 100%; border-radius: 4px;
+    filter: grayscale(20%);
+    display: block;
+  }
+  .director-photo-frame {
+    position: absolute; top: -12px; left: -12px; right: 12px; bottom: 12px;
+    border: 2px solid var(--gold);
+    border-radius: 4px; z-index: -1;
+  }
+  .director-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--white); font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .director-role {
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .director-quote {
+    font-size: 1.1rem; color: rgba(255,255,255,0.8);
+    font-style: italic; line-height: 1.8;
+    border-left: 3px solid var(--gold);
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .director-bio { color: rgba(255,255,255,0.6); font-size: 0.95rem; }
+
+  /* ── TEACHERS ── */
+  #teachers { background: var(--cream); }
+  .teachers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 2rem;
+    max-width: 1100px; margin: 2rem auto 0;
+  }
+  .teacher-card {
+    background: var(--white);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .teacher-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(13,43,78,0.14); }
+  .teacher-card img {
+    width: 100%; height: 220px;
+    object-fit: cover; display: block;
+    filter: grayscale(15%);
+    transition: filter 0.3s;
+  }
+  .teacher-card:hover img { filter: grayscale(0%); }
+  .teacher-info { padding: 1.25rem; }
+  .teacher-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--navy); margin-bottom: 0.25rem;
+  }
+  .teacher-subject {
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 0.6rem;
+  }
+  .teacher-desc { font-size: 0.85rem; color: var(--muted); }
+  .teacher-badge {
+    display: inline-block; margin-top: 0.75rem;
+    background: #f0ece0;
+    color: var(--navy); font-size: 0.7rem;
+    padding: 3px 10px; border-radius: 2px;
+    font-weight: 600; letter-spacing: 0.05em;
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements {
+    background: var(--white);
+    text-align: center;
+  }
+  .achievements-inner { max-width: 1100px; margin: 0 auto; }
+  .achieve-grid {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 2rem; margin-top: 3rem;
+  }
+  .achieve-item {
+    padding: 2rem 1rem;
+    border: 1.5px solid #e8e4d8;
+    border-radius: 4px;
+    transition: border-color 0.2s;
+  }
+  .achieve-item:hover { border-color: var(--gold); }
+  .achieve-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .achieve-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--navy); }
+  .gallery-title .section-title { color: var(--white); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 220px 220px;
+    gap: 10px;
+    max-width: 1100px; margin: 2rem auto 0;
+  }
+  .gallery-grid img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 3px;
+    transition: opacity 0.3s;
+  }
+  .gallery-grid img:hover { opacity: 0.85; }
+  .gallery-grid .g-wide { grid-column: span 2; }
+  .gallery-grid .g-tall { grid-row: span 2; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--cream); }
+  .contact-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start;
+  }
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .contact-icon {
+    width: 42px; height: 42px; flex-shrink: 0;
+    background: var(--navy);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .contact-info strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 0.2rem; }
+  .contact-info span { font-size: 0.95rem; color: var(--muted); }
+  .contact-map {
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  .contact-map iframe { display: block; width: 100%; height: 340px; border: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #071a30;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+    border-top: 2px solid var(--gold);
+  }
+  footer strong { color: var(--gold-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    .about-grid, .director-inner, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .features-grid, .achieve-grid { grid-template-columns: repeat(2,1fr); }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .g-wide, .g-tall { grid-column: auto; grid-row: auto; }
+    .hero-stats { gap: 1.5rem; }
+    .nav-links { display: none; }
+    .about-img-accent { display: none; }
+    .director-photo-frame { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Ліцей №17 «Інтелект»</a>
+  <ul class="nav-links">
+    <li><a href="#about">Про ліцей</a></li>
+    <li><a href="#director">Директор</a></li>
+    <li><a href="#teachers">Вчителі</a></li>
+    <li><a href="#achievements">Досягнення</a></li>
+    <li><a href="#gallery">Галерея</a></li>
+    <li><a href="#contact">Контакти</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">Полтава · Засновано 1962</div>
+  <h1 class="hero-title">Ліцей №17<br><span>«Інтелект»</span></h1>
+  <p class="hero-sub">Виховуємо особистостей. Розвиваємо таланти. Відкриваємо майбутнє кожному учню.</p>
+  <a href="#about" class="hero-cta">Дізнатися більше</a>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">60+</div>
+      <div class="hero-stat-label">Років роботи</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">800+</div>
+      <div class="hero-stat-label">Учнів</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">50+</div>
+      <div class="hero-stat-label">Педагогів</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">100%</div>
+      <div class="hero-stat-label">НМТ успішності</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="section-label">Про нас</p>
+      <h2 class="section-title">Місце, де<br><span>знання</span> стають силою</h2>
+      <p>Ліцей №17 «Інтелект» — один із провідних навчальних закладів Полтави. Тут поєднуються глибока академічна підготовка, творчий розвиток та виховання громадянської позиції.</p>
+      <p>Наш заклад пропонує поглиблене вивчення математики, природничих наук, іноземних мов та гуманітарних дисциплін. Учні регулярно здобувають призові місця на олімпіадах та конкурсах різних рівнів.</p>
+      <div class="features-grid">
+        <div class="feature-item"><strong>Профільне навчання</strong><span>10–11 класи</span></div>
+        <div class="feature-item"><strong>STEM-освіта</strong><span>Лабораторії</span></div>
+        <div class="feature-item"><strong>Мовні класи</strong><span>EN, DE, FR</span></div>
+        <div class="feature-item"><strong>Спортивна база</strong><span>Залі, стадіон</span></div>
+        <div class="feature-item"><strong>Психологічна служба</strong><span>Підтримка учнів</span></div>
+        <div class="feature-item"><strong>Цифрові класи</strong><span>Smart-дошки</span></div>
+      </div>
+    </div>
+    <div class="about-img-wrap">
+      <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700&q=80" alt="Навчальний процес">
+      <div class="about-img-accent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTOR -->
+<section id="director">
+  <div class="director-inner">
+    <div class="director-photo-wrap">
+      <img src="images.png" alt="Директор ліцею">
+      <div class="director-photo-frame"></div>
+    </div>
+    <div>
+      <p class="section-label" style="color: var(--gold);">Керівництво</p>
+      <div class="director-name">Олена Голтвяниця</div>
+      <div class="director-role">Директор ліцею · Відмінник освіти України</div>
+      <blockquote class="director-quote">
+        «Наша мета — не просто дати знання, а запалити в кожній дитині вогонь допитливості, який горітиме все її життя.»
+      </blockquote>
+      <p class="director-bio">
+        Голтвяниця Олена Олексіївна — відома полтавська освітянка, директор Ліцею №17 "Інтелект" Полтавської міської ради.Основні відомості та діяльність:Професійна сфера: Очолює один із провідних навчальних закладів міста Полтава — Ліцей №17 "Інтелект" (колишня Полтавська гімназія №17).Громадська діяльність: Є керівником громадської організації «Міська асоціація керівників закладів освіти "Співдружність"».Політична діяльність: У минулому балотувалася до Полтавської обласної ради 7-го скликання від політичної партії «Совість України».Нагороди: Нагороджена Грамотою з нагрудним знаком Верховної Ради України «За заслуги перед Українським народом» за вагомий внесок у розвиток освіти.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section id="teachers">
+  <div style="max-width:1100px; margin:0 auto;">
+    <p class="section-label">Педагогічний колектив</p>
+    <h2 class="section-title">Наші <span>вчителі</span></h2>
+    <p style="color:var(--muted); max-width:560px;">Досвідчені фахівці, закохані у свій предмет та у своїх учнів. Більшість педагогів мають вищу кваліфікаційну категорію та звання «Вчитель-методист».</p>
+  </div>
+  <div class="teachers-grid">
+
+    <div class="teacher-card">
+      <img src="4524590.png" alt="Вчитель математики">
+      <div class="teacher-info">
+        <div class="teacher-subject">Математика</div>
+        <div class="teacher-name">Аліна Карпенко Ігорівна</div>
+        <div class="teacher-desc">Готує переможців обласних олімпіад понад 20 років. Автор авторської програми поглибленого курсу алгебри.</div>
+        <span class="teacher-badge">Вчитель-методист</span>
+      </div>
+    </div>
+
+    <div class="teacher-card">
+      <img src="png-clipart-learn-english-english-logo-thumbnail.png" alt="Вчитель англійської">
+      <div class="teacher-info">
+        <div class="teacher-subject">Англійська мова</div>
+        <div class="teacher-name">Галина Голобородько Миколаївна</div>
+        <div class="teacher-desc">Відмінний вчитель англ. мови , підготував весь 8в клас до олімпіади.</div>
+        <span class="teacher-badge">Відмінник освіти</span>
+      </div>
+    </div>
+
+    <div class="teacher-card">
+      <img src="images (1).png" alt="Вчитель фізики">
+      <div class="teacher-info">
+        <div class="teacher-subject">Фізика</div>
+        <div class="teacher-name">Ігор Максимович Бондар</div>
+        <div class="teacher-desc">Кандидат фізико-математичних наук, лектор ліцею. Проводить науково-практичні заняття в STEM-лабораторії.</div>
+        <span class="teacher-badge">Заслужений вчитель</span>
+      </div>
+    </div>
+
+    <div class="teacher-card">
+      <img src="images_1.png" alt="Вчитель хімії та біології">
+      <div class="teacher-info">
+        <div class="teacher-subject">Хімія</div>
+        <div class="teacher-name">Олександр Недоруб</div>
+        <div class="teacher-desc">Відмінний вчитель хімії, найкращій його клас 8в , видає книжки з хімії по програмі НУШ.</div>
+        <span class="teacher-badge">Вчитель вищої кат.</span>
+      </div>
+    </div>
+
+    <div class="teacher-card">
+      <img src="946.png" alt="Вчитель української мови">
+      <div class="teacher-info">
+        <div class="teacher-subject">Історія</div>
+        <div class="teacher-name">Вікторія Каленчук Володимирівна</div>
+        <div class="teacher-desc">Вчитель Історії і керівник гуртка "На хвилях часу"</div>
+        <span class="teacher-badge">Керівник 8-В класу</span>
+      </div>
+    </div>
+
+    <div class="teacher-card">
+      <img src="images-_2_.png" alt="Вчитель інформатики">
+      <div class="teacher-info">
+        <div class="teacher-subject">8-В</div>
+        <div class="teacher-name">Топовий клас ліцею</div>
+        <div class="teacher-desc">Найбільший клас ліцею.</div>
+        <span class="teacher-badge">39 учнів</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="achievements-inner">
+    <p class="section-label">Результати</p>
+    <h2 class="section-title">Наші <span>досягнення</span></h2>
+    <div class="achieve-grid">
+      <div class="achieve-item">
+        <div class="achieve-num">127</div>
+        <div class="achieve-label">Призових місць на олімпіадах за 2023–24 рр.</div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-num">98%</div>
+        <div class="achieve-label">Випускників вступають до ВНЗ на бюджет</div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-num">14</div>
+        <div class="achieve-label">Переможців Всеукраїнських конкурсів МАН</div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-num">3×</div>
+        <div class="achieve-label">Найкраща школа Полтавської обл. поспіль</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-title" style="max-width:1100px; margin:0 auto 0;">
+    <p class="section-label" style="color:var(--gold);">Фотогалерея</p>
+    <h2 class="section-title">Наше <span>життя</span></h2>
+  </div>
+  <div class="gallery-grid">
+    <img class="g-wide" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80" alt="Шкільне свято">
+    <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=400&q=80" alt="Урок">
+    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400&q=80" alt="Лабораторія">
+    <img class="g-wide" src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=800&q=80" alt="Спорт">
+    <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=400&q=80" alt="Бібліотека">
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <p class="section-label">Зв'яжіться з нами</p>
+      <h2 class="section-title">Контактна<br><span>інформація</span></h2>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div class="contact-info">
+          <strong>Адреса</strong>
+          <span>вул. Фрунзе, 17, м. Полтава, 36000</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-info">
+          <strong>Телефон</strong>
+          <span>+38 (0532) 56-17-00</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-info">
+          <strong>Email</strong>
+          <span>lyceum17.poltava@gmail.com</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">⏰</div>
+        <div class="contact-info">
+          <strong>Години прийому</strong>
+          <span>Пн–Пт: 08:00–18:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-map">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d41387.33!2d34.5495!3d49.5883!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d7e92e3b85e0b3%3A0x6b0c1e5678ab1234!2z0J3QvtCy0L7QtdGA0L7RiNC60LAg0L7Qu9C40LzQv9C40LDQtNCwINCc0L7Qu9C-0LTRjywg0KTRg9C90LTQsNGG0LjRjywg0J7Qu9C10LnRgdGM0LrQsNC5INGB0LXQutGA0LXRgiwg0J3QvtCy0LXRgNCy0L_QuCDQu9C40YLQtdC5INCy0KPQutGA0LDRl9C90YE!5e0!3m2!1suk!2sua!4v1700000000000"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Карта розташування ліцею">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 <strong>Ліцей №17 «Інтелект»</strong> · м. Полтава · Всі права захищені</p>
+  <p style="margin-top:0.4rem;">Навчання · Розвиток · Майбутнє</p>
+</footer>
+
+</body>
+</html>
